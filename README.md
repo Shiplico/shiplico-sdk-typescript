@@ -161,3 +161,7 @@ npm run format
 ```
 
 To run the examples, build the library with `npm run build`, then put your key in `SHIPLICO_KEY` and the address of the API in `SHIPLICO_API`.
+
+## License
+
+The library is available under the [MIT License](LICENSE).
