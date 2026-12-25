@@ -1,4 +1,4 @@
-# Shiplico TypeScript library
+# Shiplico TypeScript SDK
 
 [![CI](https://github.com/Shiplico/shiplico-sdk-typescript/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-sdk-typescript/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Shiplico/shiplico-sdk-typescript)](LICENSE)
