@@ -146,3 +146,7 @@ Every error extends `ShiplicoError`.
 | `fetch`      | Your own `fetch`, to set a proxy for example                                                                                                  |
 
 The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
+
+## Documentation
+
+The documentation of Shiplico describes each field of the API and each event of the webhooks, on the pages **API** and **Webhooks**.
