@@ -16,10 +16,8 @@ The library does not run in a web page or in React Native, and it throws an erro
 
 ## Installation
 
-The library is not on npm yet, so install it from GitHub:
-
 ```bash
-npm install github:Shiplico/shiplico-sdk-typescript#v0.1.0
+npm install @shiplico/sdk
 ```
 
 ## Usage
