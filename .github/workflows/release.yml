@@ -37,5 +37,3 @@ jobs:
           semantic-release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          # Only for the first version: npm accepts a trusted publisher after that.
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
