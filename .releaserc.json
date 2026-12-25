@@ -10,16 +10,17 @@
         "changelogTitle": "# Changelog"
       }
     ],
+    "@semantic-release/npm",
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "npm version ${nextRelease.version} --no-git-tag-version --allow-same-version && sed -i \"s/'.*'/'${nextRelease.version}'/\" src/version.ts && sed -i 's/#v[0-9.]*/#v${nextRelease.version}/' README.md"
+        "prepareCmd": "sed -i \"s/'.*'/'${nextRelease.version}'/\" src/version.ts"
       }
     ],
     [
       "@semantic-release/git",
       {
-        "assets": ["CHANGELOG.md", "README.md", "package.json", "package-lock.json", "src/version.ts"],
+        "assets": ["CHANGELOG.md", "package.json", "package-lock.json", "src/version.ts"],
         "message": "chore(release): ${nextRelease.version}"
       }
     ],
