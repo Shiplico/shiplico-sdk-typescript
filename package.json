@@ -13,11 +13,11 @@
   ],
   "license": "MIT",
   "author": "Shiplico",
-  "homepage": "https://github.com/Shiplico/shiplico-typescript#readme",
-  "bugs": "https://github.com/Shiplico/shiplico-typescript/issues",
+  "homepage": "https://github.com/Shiplico/shiplico-sdk-typescript#readme",
+  "bugs": "https://github.com/Shiplico/shiplico-sdk-typescript/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Shiplico/shiplico-typescript.git"
+    "url": "git+https://github.com/Shiplico/shiplico-sdk-typescript.git"
   },
   "type": "module",
   "engines": {
