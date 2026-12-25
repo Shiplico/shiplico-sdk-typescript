@@ -21,3 +21,37 @@ The library is not on npm yet, so install it from GitHub:
 ```bash
 npm install github:Shiplico/shiplico-typescript#v0.1.0
 ```
+
+## Usage
+
+Create a key under **API keys** in Shiplico. The address of the API is the one of Shiplico, with `api.` in front of its name.
+
+```ts
+import { Shiplico } from '@shiplico/sdk';
+
+const shiplico = new Shiplico({
+  apiKey: process.env.SHIPLICO_KEY, // This is the default and can be left out.
+  baseUrl: process.env.SHIPLICO_API, // This one too.
+});
+
+const order = await shiplico.orders.send('1001', {
+  reference: 'CMD-1001',
+  deliveryMode: 'Express',
+  weight: '1.6',
+  weightUnit: 'kg',
+  recipient: {
+    name: 'Alix Exemple',
+    line1: '1 rue des Essais',
+    postalCode: '76600',
+    city: 'Le Havre',
+    country: 'FR',
+    email: 'client@example.com',
+  },
+});
+
+for (const problem of order.problems) {
+  console.log(`${problem.field}: ${problem.action}`);
+}
+```
+
+The [examples](examples) folder has complete files.
