@@ -88,3 +88,34 @@ const page = await shiplico.orders.list({ status: 'blocked', page: 2, itemsPerPa
 
 console.log(page.totalItems, page.items);
 ```
+
+## Webhooks
+
+Add an address under **Webhooks** in Shiplico, or with the API. The secret is given only once:
+
+```ts
+const { secret } = await shiplico.webhookEndpoints.create({
+  url: 'https://www.my-shop.com/shiplico',
+  events: ['label.created'],
+});
+```
+
+On the page that receives the messages, check the signature before you trust the content. Give the body exactly as you received it:
+
+```ts
+import express from 'express';
+import { constructEvent } from '@shiplico/sdk';
+
+app.post('/shiplico', express.raw({ type: '*/*' }), (request, response) => {
+  const event = constructEvent(request.body, request.headers, secret);
+
+  if (event.type === 'label.created') {
+    console.log(event.data.trackingNumber);
+  }
+  response.sendStatus(204);
+});
+```
+
+`constructEvent()` throws a `SignatureVerificationError` when the message does not come from Shiplico or is more than five minutes old. Answer with the status 401 in this case.
+
+The same message can arrive twice. Its `event.id` stays the same, so save it and ignore the second one.
