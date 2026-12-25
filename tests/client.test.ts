@@ -7,11 +7,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test('reads the environment variables', () => {
+test('reads the key in the environment', () => {
   expect(() => new Shiplico()).toThrow('SHIPLICO_KEY');
 
   vi.stubEnv('SHIPLICO_KEY', 'shiplico_test');
-  vi.stubEnv('SHIPLICO_API', 'https://api.example.com');
   expect(new Shiplico().orders).toBeDefined();
 });
 
@@ -21,7 +20,5 @@ test.each([
 ])('refuses to run in %s', (_, name, value) => {
   vi.stubGlobal(name, value);
 
-  expect(() => new Shiplico({ apiKey: 'shiplico_test', baseUrl: 'https://api.example.com' })).toThrow(
-    'must stay on your server',
-  );
+  expect(() => new Shiplico({ apiKey: 'shiplico_test' })).toThrow('must stay on your server');
 });
