@@ -13,3 +13,11 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 - A Shiplico plan that includes the API: Pro, Business or Scale.
 
 The library does not run in a web page or in React Native, and it throws an error there. The key opens the whole shop, so it must stay on your server.
+
+## Installation
+
+The library is not on npm yet, so install it from GitHub:
+
+```bash
+npm install github:Shiplico/shiplico-typescript#v0.1.0
+```
