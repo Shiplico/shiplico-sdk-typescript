@@ -24,14 +24,13 @@ npm install github:Shiplico/shiplico-typescript#v0.1.0
 
 ## Usage
 
-Create a key under **API keys** in Shiplico. The address of the API is the one of Shiplico, with `api.` in front of its name.
+Create a key under **API keys** in Shiplico.
 
 ```ts
 import { Shiplico } from '@shiplico/sdk';
 
 const shiplico = new Shiplico({
   apiKey: process.env.SHIPLICO_KEY, // This is the default and can be left out.
-  baseUrl: process.env.SHIPLICO_API, // This one too.
 });
 
 const order = await shiplico.orders.send('1001', {
@@ -160,7 +159,7 @@ npm run typecheck
 npm run format
 ```
 
-To run the examples, build the library with `npm run build`, then put your key in `SHIPLICO_KEY` and the address of the API in `SHIPLICO_API`.
+To run the examples, build the library with `npm run build`, then put your key in `SHIPLICO_KEY`.
 
 ## License
 
