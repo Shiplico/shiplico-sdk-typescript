@@ -1,0 +1,62 @@
+{
+  "name": "@shiplico/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript library for the Shiplico API",
+  "keywords": [
+    "shiplico",
+    "shipping",
+    "labels",
+    "parcels",
+    "tracking",
+    "e-commerce",
+    "api"
+  ],
+  "license": "MIT",
+  "author": "Shiplico",
+  "homepage": "https://github.com/Shiplico/shiplico-typescript#readme",
+  "bugs": "https://github.com/Shiplico/shiplico-typescript/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shiplico/shiplico-typescript.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/mark-commonjs.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
