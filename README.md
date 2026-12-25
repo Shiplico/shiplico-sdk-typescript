@@ -65,3 +65,16 @@ const order = await shiplico.orders.retrieve('1001');
 ```
 
 An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictError`.
+
+## Parcels
+
+```ts
+for await (const parcel of await shiplico.parcels.list({
+  status: 'labelled',
+  labelledAt: { after: '2027-01-01' },
+})) {
+  console.log(parcel.order, parcel.trackingNumber);
+}
+```
+
+When `parcel.simulated` is `true`, the label is a specimen: do not send its number to the buyer.
