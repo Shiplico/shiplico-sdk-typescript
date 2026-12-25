@@ -55,3 +55,13 @@ for (const problem of order.problems) {
 ```
 
 The [examples](examples) folder has complete files.
+
+## Orders
+
+`send()` creates the order, or updates it if it exists. The first argument is the identifier of the order in your shop, without a slash. You can send the same order twice: the second call changes nothing.
+
+```ts
+const order = await shiplico.orders.retrieve('1001');
+```
+
+An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictError`.
