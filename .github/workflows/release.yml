@@ -16,6 +16,9 @@ jobs:
   release:
     needs: tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 26
+      - run: npm ci
       - run: >
           npx --yes
           --package semantic-release@26
@@ -33,3 +37,5 @@ jobs:
           semantic-release
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # Only for the first version: npm accepts a trusted publisher after that.
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
