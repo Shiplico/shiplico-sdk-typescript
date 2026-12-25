@@ -135,3 +135,14 @@ Every error extends `ShiplicoError`.
 | `APIError`                   | Another error of the API. It is also the parent of the errors above                     |
 | `APIConnectionError`         | The API did not answer                                                                  |
 | `SignatureVerificationError` | A webhook does not come from Shiplico, or it is too old                                 |
+
+## Configuration
+
+| Option       | Content                                                                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `locale`     | The language of the problems: `en` or `fr`                                                                                                    |
+| `maxRetries` | The number of new attempts after a network failure, an error of the server or a 429 answer that asks for 10 seconds at most. The default is 2 |
+| `timeout`    | The time to wait for an answer, in milliseconds. The default is 30 seconds                                                                    |
+| `fetch`      | Your own `fetch`, to set a proxy for example                                                                                                  |
+
+The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
