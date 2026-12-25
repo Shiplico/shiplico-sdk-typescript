@@ -150,3 +150,14 @@ The creation of a webhook address is not sent again after a failure, because it 
 ## Documentation
 
 The documentation of Shiplico describes each field of the API and each event of the webhooks, on the pages **API** and **Webhooks**.
+
+## Development
+
+```bash
+npm install
+npm test
+npm run typecheck
+npm run format
+```
+
+To run the examples, build the library with `npm run build`, then put your key in `SHIPLICO_KEY` and the address of the API in `SHIPLICO_API`.
