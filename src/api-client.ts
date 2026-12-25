@@ -30,7 +30,7 @@ export class APIClient {
     const headers: Record<string, string> = {
       Accept: 'application/ld+json',
       Authorization: `Bearer ${apiKey}`,
-      'User-Agent': `shiplico-typescript/${VERSION}`,
+      'User-Agent': `shiplico-sdk-typescript/${VERSION}`,
       ...(locale && { 'Accept-Language': locale }),
       ...(body !== undefined && { 'Content-Type': 'application/ld+json' }),
     };

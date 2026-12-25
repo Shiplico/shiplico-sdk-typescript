@@ -16,7 +16,7 @@ test('sends an order', async () => {
   expect(request!.headers.get('Authorization')).toBe('Bearer shiplico_test');
   expect(request!.headers.get('Content-Type')).toBe('application/ld+json');
   expect(request!.headers.get('Accept-Language')).toBe('fr');
-  expect(request!.headers.get('User-Agent')).toMatch(/^shiplico-typescript\//);
+  expect(request!.headers.get('User-Agent')).toMatch(/^shiplico-sdk-typescript\//);
   expect(await request!.json()).toEqual({ reference: 'CMD-1001', recipient: { city: 'Orléans' } });
 
   expect(order.status).toBe('blocked');
