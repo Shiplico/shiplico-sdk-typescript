@@ -78,3 +78,13 @@ for await (const parcel of await shiplico.parcels.list({
 ```
 
 When `parcel.simulated` is `true`, the label is a specimen: do not send its number to the buyer.
+
+## Auto-pagination
+
+A `for await` goes through all the pages and asks for them one by one. To read one page only, use its items:
+
+```ts
+const page = await shiplico.orders.list({ status: 'blocked', page: 2, itemsPerPage: 100 });
+
+console.log(page.totalItems, page.items);
+```
