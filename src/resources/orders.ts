@@ -20,6 +20,23 @@ export interface Recipient {
   email?: string | null;
 }
 
+/** An article of a parcel that needs a customs declaration. */
+export interface Article {
+  name: string;
+  /** 1 when it is missing. */
+  quantity?: number;
+  /** The price of one unit without the taxes, in cents. */
+  unitPrice?: number;
+  /** The reference of the product in the shop. */
+  reference?: string | null;
+  /** The weight of one unit, in grams. */
+  weight?: number | null;
+  /** The code of the product in the customs tariff: 6, 8 or 10 digits. */
+  hsCode?: string | null;
+  /** The country where the product was made. Two letters, such as "FR". */
+  origin?: string | null;
+}
+
 export interface OrderParams {
   /** The reference that you see in your shop. */
   reference: string;
@@ -36,6 +53,12 @@ export interface OrderParams {
   /** Such as "2027-01-15T10:30:00+01:00". */
   placedAt?: string | null;
   recipient?: Recipient;
+  /** Shiplico keeps them only for a parcel that needs a customs declaration. */
+  articles?: Article[];
+  /** The currency of the prices, such as "EUR". */
+  currency?: string | null;
+  /** What the buyer pays for the delivery without the taxes, in cents. */
+  shippingPrice?: number | null;
 }
 
 export interface OrderListParams {

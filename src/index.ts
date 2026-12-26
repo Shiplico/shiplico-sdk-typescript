@@ -2,6 +2,7 @@ export { Shiplico, Shiplico as default, type ShiplicoOptions } from './client.js
 export * from './errors.js';
 export { Page } from './page.js';
 export type {
+  Article,
   Order,
   OrderListParams,
   OrderParams,
