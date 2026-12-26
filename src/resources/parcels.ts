@@ -6,7 +6,16 @@ export type ParcelStatus =
   'draft' | 'requested' | 'labelled' | 'refused' | 'uncertain' | 'cancelled' | (string & {});
 
 /** The API can add a value later, so any text is accepted. */
-export type Carrier = 'ups' | 'fedex' | 'dhl_express' | 'mondial_relay' | 'colissimo' | (string & {});
+export type Carrier =
+  | 'ups'
+  | 'fedex'
+  | 'dhl_express'
+  | 'gls'
+  | 'mondial_relay'
+  | 'colissimo'
+  | 'dpd'
+  | 'chronopost'
+  | (string & {});
 
 export interface ParcelListParams {
   status?: ParcelStatus;
