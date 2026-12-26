@@ -63,6 +63,27 @@ const order = await shiplico.orders.retrieve('1001');
 
 An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictError`.
 
+### Pickup points
+
+When the buyer chose a service with a pickup point, find the points near their address. The weight is in grams.
+
+```ts
+const points = await shiplico.pickupPoints.list({
+  deliveryMode: 'Pickup point',
+  country: 'FR',
+  postalCode: '76600',
+  weight: 1600,
+});
+
+await shiplico.orders.send('1001', {
+  ...order,
+  pickupPoint: points[0].id,
+  pickupNetwork: points[0].network,
+});
+```
+
+The delivery mode is the one of your shop. A delivery rule in Shiplico must link it to a service with a pickup point. Some carriers do not give the position of the points.
+
 ### Customs
 
 A parcel that leaves the European Union needs a customs declaration. Send the articles of the order, and Shiplico makes the declaration. The prices are in cents, without the taxes. The weight is the one of one unit, in grams.
