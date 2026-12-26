@@ -30,7 +30,7 @@ export interface OrderParams {
   /** The unit of the shop when it is missing. */
   weightUnit?: 'kg' | 'g' | 'lb' | 'oz' | null;
   pickupPoint?: string | null;
-  pickupNetwork?: 'colissimo' | 'mondial_relay' | (string & {}) | null;
+  pickupNetwork?: 'colissimo' | 'mondial_relay' | 'gls' | 'dpd' | 'chronopost' | (string & {}) | null;
   /** Only if the order has shipped already. */
   trackingNumber?: string | null;
   /** Such as "2027-01-15T10:30:00+01:00". */
