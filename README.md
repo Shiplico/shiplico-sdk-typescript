@@ -63,6 +63,32 @@ const order = await shiplico.orders.retrieve('1001');
 
 An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictError`.
 
+### Customs
+
+A parcel that leaves the European Union needs a customs declaration. Send the articles of the order, and Shiplico makes the declaration. The prices are in cents, without the taxes. The weight is the one of one unit, in grams.
+
+```ts
+await shiplico.orders.send('1002', {
+  reference: 'CMD-1002',
+  recipient: { country: 'CH' /* ... */ },
+  currency: 'EUR',
+  shippingPrice: 1290,
+  articles: [
+    {
+      name: 'Soap',
+      quantity: 2,
+      unitPrice: 650,
+      reference: 'SOAP',
+      weight: 100,
+      hsCode: '340111',
+      origin: 'FR',
+    },
+  ],
+});
+```
+
+`hsCode` and `origin` are optional. When they are missing, the merchant fills them in once for each `reference`. Shiplico does not keep the articles of the other orders.
+
 ## Parcels
 
 ```ts
