@@ -43,6 +43,7 @@ export type WebhookEvent =
   | Event<'label.cancelled', ParcelEventData>
   | Event<'return.created', ParcelEventData>
   | Event<'batch.completed', BatchEventData>
+  | Event<'delivery_modes.updated', { shop: string }>
   | Event<'ping', { shop: string }>;
 
 export type WebhookEventType = WebhookEvent['type'];
