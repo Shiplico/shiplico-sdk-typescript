@@ -1,14 +1,19 @@
 import { expect, test } from 'vitest';
 
+import type { OrderParams } from '../src/index.js';
 import { ORDER, answer, fakeClient } from './helpers.js';
 
 test('sends an order', async () => {
   const { client, requests } = fakeClient([answer(ORDER, 201)], { locale: 'fr' });
 
-  const order = await client.orders.send('order 1001', {
+  const params: OrderParams = {
     reference: 'CMD-1001',
     recipient: { city: 'Orléans' },
-  });
+    articles: [{ name: 'Soap', quantity: 2, unitPrice: 650 }],
+    currency: 'EUR',
+    shippingPrice: 1290,
+  };
+  const order = await client.orders.send('order 1001', params);
 
   const [request] = requests;
   expect(request!.method).toBe('PUT');
@@ -17,7 +22,7 @@ test('sends an order', async () => {
   expect(request!.headers.get('Content-Type')).toBe('application/ld+json');
   expect(request!.headers.get('Accept-Language')).toBe('fr');
   expect(request!.headers.get('User-Agent')).toMatch(/^shiplico-sdk-typescript\//);
-  expect(await request!.json()).toEqual({ reference: 'CMD-1001', recipient: { city: 'Orléans' } });
+  expect(await request!.json()).toEqual(params);
 
   expect(order.status).toBe('blocked');
   expect(order.parcels).toEqual(['K7M2PQ9XWA']);
