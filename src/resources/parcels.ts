@@ -34,6 +34,8 @@ export interface Parcel {
   order: string;
   status: ParcelStatus;
   carrier: Carrier;
+  /** The name to show to the buyer. */
+  carrierName: string;
   service: string;
   /** In grams. */
   weight: number;
@@ -81,6 +83,7 @@ function toParcel(raw: RawParcel): Parcel {
     order: identifier(raw.order),
     status: raw.status,
     carrier: raw.carrier,
+    carrierName: raw.carrierName,
     service: raw.service,
     weight: raw.weight,
     trackingNumber: raw.trackingNumber ?? null,
