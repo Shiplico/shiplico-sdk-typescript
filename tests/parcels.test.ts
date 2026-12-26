@@ -7,6 +7,7 @@ const PARCEL = {
   order: '/orders/order%201001',
   status: 'labelled',
   carrier: 'ups',
+  carrierName: 'UPS',
   service: 'ups_standard',
   weight: 1600,
   trackingNumber: '1Z999AA10123456784',
@@ -23,6 +24,7 @@ test('retrieves a parcel', async () => {
   expect(requests[0]!.url).toBe('https://api.example.com/parcels/K7M2PQ9XWA');
   expect(parcel).toMatchObject({
     order: 'order 1001',
+    carrierName: 'UPS',
     trackingNumber: '1Z999AA10123456784',
     trackingPage: null,
   });
