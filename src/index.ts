@@ -1,6 +1,8 @@
 export { Shiplico, Shiplico as default, type ShiplicoOptions } from './client.js';
+export { DeliveryModeCache, type DeliveryModeCacheOptions } from './delivery-mode-cache.js';
 export * from './errors.js';
 export { Page } from './page.js';
+export { priceOf, type Cart, type DeliveryMode, type DeliveryPrice } from './resources/delivery-modes.js';
 export type {
   Article,
   Order,

@@ -1,5 +1,6 @@
 import { APIClient } from './api-client.js';
 import { ShiplicoError } from './errors.js';
+import { DeliveryModes } from './resources/delivery-modes.js';
 import { Orders } from './resources/orders.js';
 import { Parcels } from './resources/parcels.js';
 import { PickupPoints } from './resources/pickup-points.js';
@@ -24,6 +25,7 @@ export interface ShiplicoOptions {
 
 /** Calls the API of Shiplico for one shop. */
 export class Shiplico {
+  readonly deliveryModes: DeliveryModes;
   readonly orders: Orders;
   readonly parcels: Parcels;
   readonly pickupPoints: PickupPoints;
@@ -47,6 +49,7 @@ export class Shiplico {
     }
     const api = new APIClient({ apiKey, baseUrl, locale, maxRetries, timeout, fetch: customFetch });
 
+    this.deliveryModes = new DeliveryModes(api);
     this.orders = new Orders(api);
     this.parcels = new Parcels(api);
     this.pickupPoints = new PickupPoints(api);
