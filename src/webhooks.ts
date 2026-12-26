@@ -8,6 +8,8 @@ export interface ParcelEventData {
   parcel: string;
   status: string;
   carrier: string;
+  /** The name of the carrier to show to the buyer. */
+  carrierName: string;
   service: string;
   /** In grams. */
   weight: number;
