@@ -3,7 +3,12 @@
 [![CI](https://github.com/Shiplico/shiplico-sdk-typescript/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-sdk-typescript/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Shiplico/shiplico-sdk-typescript)](LICENSE)
 
-The Shiplico TypeScript library calls the API of Shiplico from a server written in TypeScript or JavaScript. It sends the orders of a shop, then reads their problems, their parcels and their tracking numbers. It also checks the signature of the webhooks.
+The Shiplico TypeScript library calls the API of Shiplico from a server written in TypeScript or JavaScript. It covers the two parts of a delivery:
+
+- **At the checkout**: it lists the carriers of the shop, with the delay and the price for each buyer.
+- **After the payment**: it sends the orders, then reads their problems, their parcels and their tracking numbers.
+
+It also finds the pickup points and checks the signature of the webhooks.
 
 The API cannot create a label: a person confirms each batch in Shiplico.
 
@@ -52,6 +57,42 @@ for (const problem of order.problems) {
 ```
 
 The [examples](examples) folder has complete files.
+
+## Checkout
+
+The merchant chooses the delivery modes, their countries and their prices under **Delivery modes** in Shiplico. Your checkout shows the ones that go to the buyer. The weight is in grams, and the amounts are in cents.
+
+```ts
+import { priceOf } from '@shiplico/sdk';
+
+const cart = { country: 'CH', postalCode: '8001', weight: 800, goods: 4500 };
+const modes = await shiplico.deliveryModes.list();
+
+const offers = modes
+  .map((mode) => ({
+    name: mode.name, // "Express delivery"
+    carrier: mode.carrierName, // "DHL Express"
+    delay: mode.description, // "1 to 2 working days"
+    price: priceOf(mode, cart), // 2990
+  }))
+  .filter((offer) => offer.price !== null);
+```
+
+`priceOf()` gives `null` when the mode does not go to the country, or when the cart is too heavy. The price is 0 when the goods reach the amount of the free delivery. The postal code tells the French overseas territories apart, because each one has its own prices. Show only the modes in the currency of the cart.
+
+Keep a copy of the list, so the checkout does not wait for the API. `DeliveryModeCache` keeps it in the memory of the process for ten minutes, also when the API does not answer:
+
+```ts
+import { DeliveryModeCache } from '@shiplico/sdk';
+
+const cache = new DeliveryModeCache(shiplico);
+
+await cache.list();
+```
+
+The [webhook](#webhooks) `delivery_modes.updated` tells you that the modes changed: call `cache.refresh()`. When the buyer pays, send the `name` of the mode in the field `deliveryMode` of the order: Shiplico then knows the carrier and the service of the label.
+
+The price does not include the customs duties of the destination country.
 
 ## Orders
 
