@@ -2,6 +2,7 @@ import { APIClient } from './api-client.js';
 import { ShiplicoError } from './errors.js';
 import { Orders } from './resources/orders.js';
 import { Parcels } from './resources/parcels.js';
+import { PickupPoints } from './resources/pickup-points.js';
 import { WebhookEndpoints } from './resources/webhook-endpoints.js';
 
 const API_URL = 'https://api.shiplico.com';
@@ -25,6 +26,7 @@ export interface ShiplicoOptions {
 export class Shiplico {
   readonly orders: Orders;
   readonly parcels: Parcels;
+  readonly pickupPoints: PickupPoints;
   readonly webhookEndpoints: WebhookEndpoints;
 
   constructor({
@@ -47,6 +49,7 @@ export class Shiplico {
 
     this.orders = new Orders(api);
     this.parcels = new Parcels(api);
+    this.pickupPoints = new PickupPoints(api);
     this.webhookEndpoints = new WebhookEndpoints(api);
   }
 }
