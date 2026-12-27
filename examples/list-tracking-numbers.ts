@@ -8,5 +8,5 @@ for await (const parcel of await shiplico.parcels.list({
   status: 'labelled',
   labelledAt: { after: lastWeek },
 })) {
-  console.log(parcel.order, parcel.carrierName, parcel.trackingNumber, parcel.simulated ? '(specimen)' : '');
+  console.log(parcel.order, parcel.carrierName, parcel.trackingNumber);
 }

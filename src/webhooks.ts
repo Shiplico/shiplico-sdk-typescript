@@ -19,8 +19,6 @@ export interface ParcelEventData {
   isReturn: boolean;
   /** The reference of the first parcel of a return. */
   returnOf: string | null;
-  /** The label is a specimen: do not send its number to the buyer. */
-  simulated: boolean;
 }
 
 export interface BatchEventData {

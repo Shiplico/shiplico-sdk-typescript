@@ -46,8 +46,6 @@ export interface Parcel {
   trackingPage: string | null;
   /** The buyer sends this parcel back to the shop. */
   isReturn: boolean;
-  /** The label is a specimen: do not send its number to the buyer. */
-  simulated: boolean;
   labelledAt: Date | null;
 }
 
@@ -90,7 +88,6 @@ function toParcel(raw: RawParcel): Parcel {
     trackingUrl: raw.trackingUrl ?? null,
     trackingPage: raw.trackingPage ?? null,
     isReturn: raw.isReturn,
-    simulated: raw.simulated,
     labelledAt: raw.labelledAt ? new Date(raw.labelledAt) : null,
   };
 }

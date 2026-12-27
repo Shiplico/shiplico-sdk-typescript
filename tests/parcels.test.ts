@@ -12,7 +12,6 @@ const PARCEL = {
   weight: 1600,
   trackingNumber: '1Z999AA10123456784',
   isReturn: false,
-  simulated: true,
   labelledAt: '2027-01-15T10:30:00+01:00',
 };
 

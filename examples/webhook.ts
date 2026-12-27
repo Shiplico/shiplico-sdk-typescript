@@ -10,7 +10,7 @@ createServer(async (request, response) => {
   try {
     const event = constructEvent(await text(request), request.headers, secret);
     // The same message can arrive twice: save event.id and ignore the second one.
-    if (event.type === 'label.created' && !event.data.simulated) {
+    if (event.type === 'label.created') {
       console.log(`${event.data.order.reference} leaves with the number ${event.data.trackingNumber}`);
     }
     response.writeHead(204).end();
