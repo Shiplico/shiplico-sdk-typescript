@@ -6,7 +6,7 @@ import { Parcels } from './resources/parcels.js';
 import { PickupPoints } from './resources/pickup-points.js';
 import { WebhookEndpoints } from './resources/webhook-endpoints.js';
 
-const API_URL = 'https://api.shiplico.example';
+const API_URL = 'https://api.shiplico.com';
 
 export interface ShiplicoOptions {
   /** The key of the shop. The default is the environment variable SHIPLICO_KEY. */
