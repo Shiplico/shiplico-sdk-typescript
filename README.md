@@ -15,7 +15,7 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 ## Requirements
 
 - Node.js 22 or later. The library has no dependency.
-- A Shiplico plan that includes the API: Pro, Business or Scale.
+- A Shiplico account. Every plan includes the API.
 
 The library does not run in a web page or in React Native, and it throws an error there. The key opens the whole shop, so it must stay on your server.
 
