@@ -54,7 +54,7 @@ export class InvalidRequestError extends APIError {}
 /** The key is missing, unknown or revoked. */
 export class AuthenticationError extends APIError {}
 
-/** The plan of the shop does not include the API. */
+/** The API refuses the access. */
 export class PermissionError extends APIError {}
 
 /** The shop has no such order, parcel or address. */
